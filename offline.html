@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ऑफलाइन - शिव हॉस्पिटल</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', 'Noto Sans Devanagari', sans-serif;
+            background: linear-gradient(135deg, #E53E3E 0%, #3182CE 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .offline-container {
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 48px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            color: #1A202C;
+        }
+
+        .medical-cross {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #E53E3E, #3182CE);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        .medical-cross::before,
+        .medical-cross::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 2px;
+        }
+
+        .medical-cross::before {
+            width: 40px;
+            height: 8px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .medical-cross::after {
+            width: 8px;
+            height: 40px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .offline-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #E53E3E;
+        }
+
+        .offline-message {
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            color: #4A5568;
+            line-height: 1.6;
+        }
+
+        .emergency-section {
+            background: #E53E3E;
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            animation: emergency-pulse 2s infinite;
+        }
+
+        .emergency-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .emergency-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .offline-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-emergency {
+            background: #E53E3E;
+            color: white;
+        }
+
+        .btn-emergency:hover {
+            background: #C53030;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #22c55e;
+            transform: translateY(-2px);
+        }
+
+        .btn-retry {
+            background: #3182CE;
+            color: white;
+        }
+
+        .btn-retry:hover {
+            background: #2B6CB0;
+            transform: translateY(-2px);
+        }
+
+        .offline-info {
+            margin-top: 24px;
+            padding: 16px;
+            background: #F7FAFC;
+            border-radius: 12px;
+            color: #4A5568;
+            font-size: 0.9rem;
+        }
+
+        .connection-status {
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        .online-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #E53E3E;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: blink 1s infinite;
+        }
+
+        .online-indicator.connected {
+            background: #38A169;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes emergency-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(229, 62, 62, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); }
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        @media (max-width: 480px) {
+            .offline-container {
+                padding: 32px 24px;
+            }
+            
+            .offline-title {
+                font-size: 1.5rem;
+            }
+            
+            .emergency-number {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* PWA specific styles */
+        .pwa-info {
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: #718096;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="medical-cross"></div>
+        
+        <h1 class="offline-title">इंटरनेट कनेक्शन नहीं है</h1>
+        
+        <p class="offline-message">
+            आपका इंटरनेट कनेक्शन बंद है, लेकिन आप अभी भी हमसे संपर्क कर सकते हैं।
+        </p>
+
+        <div class="emergency-section">
+            <div class="emergency-title">
+                🚨 आपातकालीन सेवा
+            </div>
+            <div class="emergency-number">9549990488</div>
+            <p>24/7 उपलब्ध - तुरंत कॉल करें</p>
+        </div>
+
+        <div class="offline-actions">
+            <a href="tel:+919549990488" class="btn btn-emergency">
+                📞 इमरजेंसी कॉल करें
+            </a>
+            
+            <a href="https://wa.me/919549990488?text=नमस्ते%2C%20मुझे%20मदद%20चाहिए" 
+               class="btn btn-whatsapp">
+                💬 व्हाट्सऐप करें
+            </a>
+            
+            <button onclick="checkConnection()" class="btn btn-retry" id="retryBtn">
+                🔄 दोबारा कोशिश करें
+            </button>
+        </div>
+
+        <div class="offline-info">
+            <strong>महत्वपूर्ण जानकारी:</strong><br>
+            • आपातकाल में तुरंत कॉल करें<br>
+            • व्हाट्सऐप इंटरनेट के बिना भी काम कर सकता है<br>
+            • हमारा पता: NH-68, Crown Plaza, Tilak Nagar, Barmer
+        </div>
+
+        <div class="connection-status">
+            <span class="online-indicator" id="connectionIndicator"></span>
+            <span id="connectionText">कनेक्शन की जांच की जा रही है...</span>
+        </div>
+
+        <div class="pwa-info">
+            यह पेज ऑफलाइन उपलब्ध है | शिव हॉस्पिटल मोबाइल ऐप
+        </div>
+    </div>
+
+    <script>
+        // Check internet connection
+        function checkConnection() {
+            const retryBtn = document.getElementById('retryBtn');
+            const indicator = document.getElementById('connectionIndicator');
+            const text = document.getElementById('connectionText');
+            
+            retryBtn.textContent = '🔄 जांच रहे हैं...';
+            retryBtn.disabled = true;
+            
+            // Try to fetch a small resource
+            fetch('/', { cache: 'no-cache' })
+                .then(() => {
+                    // Connection restored
+                    indicator.classList.add('connected');
+                    text.textContent = 'कनेक्शन बहाल! पेज को रीलोड कर रहे हैं...';
+                    
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                })
+                .catch(() => {
+                    // Still offline
+                    text.textContent = 'अभी भी ऑफलाइन हैं';
+                    retryBtn.textContent = '🔄 दोबारा कोशिश करें';
+                    retryBtn.disabled = false;
+                });
+        }
+
+        // Auto-check connection status
+        function updateConnectionStatus() {
+            const indicator = document.getElementById('connectionIndicator');
+            const text = document.getElementById('connectionText');
+            
+            if (navigator.onLine) {
+                // Browser thinks we're online, but let's verify
+                fetch('/', { cache: 'no-cache' })
+                    .then(() => {
+                        indicator.classList.add('connected');
+                        text.textContent = 'कनेक्शन उपलब्ध! पेज रीलोड करें';
+                        
+                        // Auto-redirect after 3 seconds
+                        setTimeout(() => {
+                            window.location.href = '/';
+                        }, 3000);
+                    })
+                    .catch(() => {
+                        indicator.classList.remove('connected');
+                        text.textContent = 'इंटरनेट कनेक्शन नहीं है';
+                    });
+            } else {
+                indicator.classList.remove('connected');
+                text.textContent = 'ऑफलाइन मोड';
+            }
+        }
+
+        // Listen for online/offline events
+        window.addEventListener('online', updateConnectionStatus);
+        window.addEventListener('offline', updateConnectionStatus);
+
+        // Initial check
+        updateConnectionStatus();
+
+        // Periodic check every 10 seconds
+        setInterval(updateConnectionStatus, 10000);
+
+        // PWA installation prompt
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install suggestion
+            const installSuggestion = document.createElement('div');
+            installSuggestion.innerHTML = `
+                <div style="margin-top: 16px; padding: 12px; background: #3182CE; color: white; border-radius: 8px; font-size: 0.9rem; cursor: pointer;" onclick="installApp()">
+                    📱 ऐप इंस्टॉल करें - ऑफलाइन भी उपयोग करें
+                </div>
+            `;
+            document.querySelector('.offline-container').appendChild(installSuggestion);
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('PWA installation accepted');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }
+
+        // Analytics for offline page
+        console.log('📊 Offline page loaded - User needs internet connection');
+        
+        // Track offline emergency calls
+        document.querySelectorAll('a[href*="tel:"]').forEach(link => {
+            link.addEventListener('click', () => {
+                console.log('🚨 Emergency call from offline page');
+                // Store offline analytics
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.ready.then(registration => {
+                        registration.active.postMessage({
+                            type: 'EMERGENCY_CALL',
+                            timestamp: Date.now(),
+                            source: 'offline_page'
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

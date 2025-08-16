@@ -1,0 +1,46 @@
+User-agent: *
+Allow: /
+
+# Important pages for medical websites
+Allow: /index.html
+Allow: /#services
+Allow: /#doctors  
+Allow: /#contact
+
+# CSS and JS files
+Allow: /styles.css
+Allow: /script.js
+
+# Images and media
+Allow: /images/
+Allow: /icons/
+Allow: *.png
+Allow: *.jpg
+Allow: *.jpeg
+Allow: *.webp
+Allow: *.svg
+
+# Manifest and PWA files
+Allow: /manifest.json
+Allow: /sw.js
+
+# Disallow nothing - hospital information should be public
+# This helps patients find medical information easily
+
+# Sitemap location
+Sitemap: https://yourdomain.com/sitemap.xml
+
+# Crawl delay (optional - helps with server load)
+Crawl-delay: 1
+
+# Special instructions for medical content
+# Medical information should be easily accessible
+# Emergency contact information should be crawlable
+# Doctor information should be indexed
+# Services should be discoverable
+
+# Comments for future reference:
+# - Update Sitemap URL when domain is finalized
+# - Medical websites should have open robots.txt
+# - Emergency information must be accessible to search engines
+# - Local SEO requires full content accessibility

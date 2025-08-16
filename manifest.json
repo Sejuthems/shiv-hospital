@@ -1,0 +1,128 @@
+{
+    "name": "शिव हॉस्पिटल एवं मल्टीस्पेशलिटी सर्जिकल सेंटर",
+    "short_name": "शिव हॉस्पिटल",
+    "description": "बाड़मेर की सबसे भरोसेमंद हॉस्पिटल। मातृत्व, बाल रोग, सर्जरी। 24/7 इमरजेंसी सेवा।",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#FFFFFF",
+    "theme_color": "#E53E3E",
+    "orientation": "portrait-primary",
+    "scope": "/",
+    "lang": "hi",
+    "dir": "ltr",
+    "categories": ["health", "medical", "hospital"],
+    "screenshots": [
+      {
+        "src": "screenshot-mobile.png",
+        "sizes": "360x640",
+        "type": "image/png",
+        "form_factor": "narrow"
+      },
+      {
+        "src": "screenshot-desktop.png", 
+        "sizes": "1920x1080",
+        "type": "image/png",
+        "form_factor": "wide"
+      }
+    ],
+    "icons": [
+      {
+        "src": "icon-72x72.png",
+        "sizes": "72x72",
+        "type": "image/png",
+        "purpose": "maskable any"
+      },
+      {
+        "src": "icon-96x96.png",
+        "sizes": "96x96", 
+        "type": "image/png",
+        "purpose": "maskable any"
+      },
+      {
+        "src": "icon-128x128.png",
+        "sizes": "128x128",
+        "type": "image/png",
+        "purpose": "maskable any"
+      },
+      {
+        "src": "icon-144x144.png",
+        "sizes": "144x144",
+        "type": "image/png",
+        "purpose": "maskable any"
+      },
+      {
+        "src": "icon-152x152.png",
+        "sizes": "152x152",
+        "type": "image/png",
+        "purpose": "maskable any"
+      },
+      {
+        "src": "icon-192x192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "maskable any"
+      },
+      {
+        "src": "icon-384x384.png",
+        "sizes": "384x384",
+        "type": "image/png",
+        "purpose": "maskable any"
+      },
+      {
+        "src": "icon-512x512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "maskable any"
+      }
+    ],
+    "shortcuts": [
+      {
+        "name": "इमरजेंसी कॉल",
+        "short_name": "Emergency",
+        "description": "तुरंत इमरजेंसी कॉल करें",
+        "url": "tel:+919549990488",
+        "icons": [
+          {
+            "src": "emergency-icon.png",
+            "sizes": "96x96"
+          }
+        ]
+      },
+      {
+        "name": "व्हाट्सऐप अपॉइंटमेंट",
+        "short_name": "WhatsApp",
+        "description": "व्हाट्सऐप पर अपॉइंटमेंट बुक करें",
+        "url": "https://wa.me/919549990488?text=नमस्ते%2C%20मुझे%20अपॉइंटमेंट%20बुक%20करना%20है",
+        "icons": [
+          {
+            "src": "whatsapp-icon.png",
+            "sizes": "96x96"
+          }
+        ]
+      },
+      {
+        "name": "हमारे डॉक्टर्स",
+        "short_name": "Doctors",
+        "description": "डॉक्टर्स की जानकारी देखें",
+        "url": "/#doctors",
+        "icons": [
+          {
+            "src": "doctor-icon.png",
+            "sizes": "96x96"
+          }
+        ]
+      },
+      {
+        "name": "संपर्क करें",
+        "short_name": "Contact",
+        "description": "संपर्क की जानकारी",
+        "url": "/#contact",
+        "icons": [
+          {
+            "src": "contact-icon.png",
+            "sizes": "96x96"
+          }
+        ]
+      }
+    ]
+  }
